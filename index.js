@@ -6,8 +6,8 @@
 const express = require("express");
 const cors = require("cors");
 const connectToDB = require("./db");
+const UserModel = require ("./schemas/userSchemas")
 
-("mongodb+srv://FlowArt:Pa03d026$@food-delivery.dycgfvo.mongodb.net/");
 
 const app = express();
 const PORT = process.env.PORT || 999;
@@ -15,8 +15,27 @@ const PORT = process.env.PORT || 999;
 app.use(cors());
 app.use(express.json());
 connectToDB();
-app.get("/", (req, res) => {
-  res.json("Yo what's up my dudes   ");
+
+// `/user`
+
+
+app.get("/", async (req, res) => {
+  const { firstName, email, password} = req.body
+//const {_____} = req.body 
+// Allows you to send data to your database by using POST. By sending your data as JSON. You have to write your data in by using raw > Json btw.
+
+  try {
+    const data = await UserModel.create({
+      firstName: "qwerty",
+      email: "test@gmail.com",
+      password: "12345678"
+    });
+
+    console.log(data);
+    res.json("AAAAAAAAAA");
+  } catch (err) {
+    res.json(err);
+  }
 });
 
 app.listen(PORT, () => {
