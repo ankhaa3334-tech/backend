@@ -22,13 +22,12 @@ const UserSchema = new Schema({
 
   address: {
     type: String,
-    require: [true],
+   
   },
   phoneNumber: {
     type: String,
-    require: [true],
-    minLength: [8, "Your phone digit must be at least 8"],
-  },
+
+  }
 });
 
 const UserModel = model("User", UserSchema);

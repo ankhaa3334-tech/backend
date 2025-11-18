@@ -1,0 +1,40 @@
+HTTP Status Codes: 
+
+Level 200
+200:Ok
+201: Created
+202: Accepted
+203: Non-authoritative information
+204: No context
+
+
+Level 400 
+400: Bad request
+401: unauthorized
+403: Forbidden
+404: Not Found
+409: Conflict
+
+Level 500 
+
+500: Internal Server Error
+501: Not implemented
+502: Bad Gateway
+503: Service Unavailable
+504: Gateway Timeout
+599: Network TImeout
+
+
+Dummy Datas: 
+
+"firstName":"Dummy",
+"email":"Dummy@gmail.com",
+"password":"12345678",
+"address": "Dummyvile",
+"phoneNumber": "2143214"
+
+"firstName":"Test",
+"email":"Test@gmail.com",
+"password":"12345678",
+"address": "Testvile",
+"phoneNumber": "2143214"

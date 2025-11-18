@@ -10,6 +10,8 @@ const UserModel = require("./schemas/userSchemas");
 
 const userRouter = require("./routes/userRoutes");
 
+// To import in backend, the syntax is const ___ = require("______ (either path or library")
+
 const app = express();
 const PORT = process.env.PORT || 999;
 

@@ -1,0 +1,16 @@
+
+
+const express =require("express")
+
+const createUser = require("../controllers/user/createUser")
+const loginUser = require("../controllers/user/authentication/loginUser")
+const UserModel = require ("../schemas/userSchemas")
+const isUserExist = require("../middleware//isUserExist")
+const isEmailExist = require ("../middleware/emailExist")
+
+const authenticationRouter = express.Router()
+
+
+
+authenticationRouter.get("/login", isUserExist, loginUser)
+authenticationRouter.get ("/signup", isEmailExist, createUser )
