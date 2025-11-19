@@ -22,7 +22,7 @@ console.log(hashedPassword, "hashedpassword")
       email: email,
       password: hashedPassword,
       address: address,
-      phoneNumber: phoneNumber,
+      phoneNumber: phoneNumber
     });
 
     console.log(data);

@@ -1,0 +1,32 @@
+Import model and Schema from mongoose
+
+Define a Schema variable, name it _____Schema
+The Syntax is:  const ___Schema = new Schema ({
+
+    schemaProperties(firstName) : {
+        type: (dataType) (Number, string etc etc),
+            validators (minLength): {
+
+            },
+    }
+})
+
+
+Define a variable  (name it _____Model)   which you will export it and use it for your website 
+The Syntax: const ____Model = model("____", ____Schema)
+
+
+export it
+module.exports = ____Model
+
+
+What is Enum? 
+
+Enum is a special type of data that makes certain variable to have predefined value. 
+
+For example: 
+
+const Direction = North, South, East, West..........
+
+
+

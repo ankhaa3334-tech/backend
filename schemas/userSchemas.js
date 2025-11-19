@@ -22,12 +22,22 @@ const UserSchema = new Schema({
 
   address: {
     type: String,
-   
   },
   phoneNumber: {
     type: String,
-
-  }
+  },
+  role: {
+    type: UserRoleEnum,
+  },
+  isVerified: {
+    type: Boolean,
+  },
+  createdAt: {
+    type: Date,
+  },
+  updatedAt: {
+    type: Date,
+  },
 });
 
 const UserModel = model("User", UserSchema);
