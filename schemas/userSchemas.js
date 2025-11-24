@@ -6,7 +6,6 @@ const { model, Schema } = require("mongoose");
 const UserSchema = new Schema({
   firstName: {
     type: String,
-    required: [true, "First name is required"],
     minLength: [2, "First name length must be at least 2 characters"],
     maxLength: [20, "First Name length must be 2 to 20 characters"],
   },
@@ -26,9 +25,9 @@ const UserSchema = new Schema({
   phoneNumber: {
     type: String,
   },
-  role: {
-    type: UserRoleEnum,
-  },
+  // role: {
+  //   type: UserRoleEnum,
+  // },
   isVerified: {
     type: Boolean,
   },

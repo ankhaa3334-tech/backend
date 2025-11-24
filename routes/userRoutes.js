@@ -1,7 +1,8 @@
 const express = require("express");
 const createUser = require("../controllers/user/createUser");
 const getUser = require("../controllers/user/getUser");
-const deleteUser = require("../controllers/user/deleteUser")
+const deleteUser = require("../controllers/user/deleteUser");
+const updateUser = require("../controllers/user/updateUser");
 
 const userRouter = express.Router();
 
@@ -11,13 +12,11 @@ userRouter.get("/", getUser);
 //   res.send("hello GET");
 // }); //create
 
-userRouter.put("/", (req, res) => {
-  res.send("hello update");
-});
+userRouter.patch("/", updateUser);
 
-userRouter.delete("/", deleteUser)
+userRouter.delete("/", deleteUser);
 
-userRouter.post ("/", createUser)
+userRouter.post("/", createUser);
 
 // userRouter.post("/", (req, res) => {
 //   res.send("hello post");
