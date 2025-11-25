@@ -1,16 +1,14 @@
 const UserModel = require("../../schemas/userSchemas");
 
-const bcrypt = require("bcrypt")
+const bcrypt = require("bcrypt");
 
-const SALT_ROUND = 10
+const SALT_ROUND = 10;
 
 const createUser = async (req, res) => {
-
-
   const { firstName, email, password, address, phoneNumber } = req.body;
 
-  const hashedPassword = await bcrypt.hash(password, SALT_ROUND)
-console.log(hashedPassword, "hashedpassword")
+  const hashedPassword = await bcrypt.hash(password, SALT_ROUND);
+  console.log(hashedPassword, "hashedpassword");
 
   console.log(`create user controller working`);
   //const {_____} = req.body
@@ -22,17 +20,14 @@ console.log(hashedPassword, "hashedpassword")
       email: email,
       password: hashedPassword,
       address: address,
-      phoneNumber: phoneNumber
+      phoneNumber: phoneNumber,
     });
 
     console.log(data);
-    res.status (201).json (`User created succesfully: ${data}`)
+    res.status(201).json(`User created succesfully: ${data}`);
   } catch (err) {
-    res.status (500).json (`Something went wrong, please try again: ${err}`)
-
+    res.status(500).json(`Something went wrong, please try again: ${err}`);
   }
 };
 
 module.exports = createUser;
-
-
