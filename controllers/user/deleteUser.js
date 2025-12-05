@@ -1,4 +1,4 @@
-const UserModel = require("../../schemas/userSchemas");
+const UserModel = require("../../enum/userRoleEnum");
 
 const deleteUser = async (req, res) => {
   const { id } = req.body;

@@ -6,7 +6,7 @@
 const express = require("express");
 const cors = require("cors");
 const connectToDB = require("./db");
-const UserModel = require("./schemas/userSchemas");
+const UserModel = require("../enum/userRoleEnum");
 
 const AuthenticationRouter = require("./routes/authentication");
 
@@ -29,6 +29,7 @@ app.get("/", async (req, res) => {});
 app.use("/authentication", AuthenticationRouter);
 app.use(`/user`, userRouter);
 // app.use("/food", foodRouter);
+
 app.get("get", (req, res) => {
   res.send(`sdfdsfdsfdsfdsfdsfdsfsdfdsf`);
 });

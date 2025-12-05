@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const UserModel = require("../../schemas/userSchemas");
+const UserModel = require("../../enum/userRoleEnum");
 
 const updateUser = async (req, res) => {
   const { id, ...updates } = req.body;
