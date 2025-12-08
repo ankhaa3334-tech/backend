@@ -1,4 +1,4 @@
-const UserModel = require("../enum/userRoleEnum");
+const UserModel = require("../schemas/userSchemas");
 
 const isUserExist = async (req, res, next) => {
   try {

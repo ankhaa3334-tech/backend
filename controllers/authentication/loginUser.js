@@ -1,4 +1,4 @@
-const UserModel = require("../../enum/userRoleEnum");
+const UserModel = require("../../schemas/userSchemas");
 const bcrypt = require("bcrypt");
 
 const loginUser = async (req, res) => {

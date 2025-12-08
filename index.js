@@ -6,11 +6,12 @@
 const express = require("express");
 const cors = require("cors");
 const connectToDB = require("./db");
-const UserModel = require("../enum/userRoleEnum");
+const UserModel = require("./schemas/userSchemas");
 
 const AuthenticationRouter = require("./routes/authentication");
-
 const userRouter = require("./routes/userRoutes");
+const foodCategoryRouter = require("./routes/foodCategoryRoutes");
+const foodRouter = require("./routes/foodRoutes");
 
 // To import in backend, the syntax is const ___ = require("______ (either path or library")
 
@@ -28,7 +29,8 @@ app.get("/", async (req, res) => {});
 
 app.use("/authentication", AuthenticationRouter);
 app.use(`/user`, userRouter);
-// app.use("/food", foodRouter);
+app.use("/food", foodRouter);
+app.use("/foodCategory", foodCategoryRouter);
 
 app.get("get", (req, res) => {
   res.send(`sdfdsfdsfdsfdsfdsfdsfsdfdsf`);

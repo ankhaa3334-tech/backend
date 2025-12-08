@@ -2,6 +2,7 @@
 // Schema allows you to define what kind of data types (string, object, number, array etc etc) for your database
 
 const { model, Schema } = require("mongoose");
+const roles = require("../enum/userRoleEnum");
 
 const UserSchema = new Schema({
   firstName: {
@@ -25,9 +26,11 @@ const UserSchema = new Schema({
   phoneNumber: {
     type: String,
   },
-  // role: {
-  //   type: UserRoleEnum,
-  // },
+  role: {
+    type: String,
+    enum: Object.values(roles),
+    default: roles.USER,
+  },
   isVerified: {
     type: Boolean,
   },

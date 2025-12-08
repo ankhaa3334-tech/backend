@@ -1,4 +1,5 @@
 const { model, Schema } = require("mongoose");
+const FoodOrderStatusEnum = require("../enum/foodOrderStatusEnum");
 
 const foodOrderSchema = () =>
   new Schema({

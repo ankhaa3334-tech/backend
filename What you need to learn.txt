@@ -1,0 +1,17 @@
+Basically all of them LMAOOOOOOOOO (AAAAAAAAAAA)
+
+
+1. Learn how to create, start backend in the first place
+
+A. Creating DB in MongoDB
+
+B. Creating db.js
+
+C. Creating index.js
+
+
+
+2. Fully master  "controllers, authentication, routes, enum, schemas, middleware"
+
+Fully know what do in for Backend 
+

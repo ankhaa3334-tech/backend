@@ -1,16 +1,6 @@
-const { model, Schema } = require("mongoose");
+const roles = {
+  USER: `user`,
+  ADMIN: `admin`,
+};
 
-const UserRoleEnumSchema = () =>
-  new Schema({
-    USER: {
-      type: USER,
-    },
-
-    ADMIN: {
-      type: ADMIN,
-    },
-  });
-
-const UserRoleEnumModel = model("UserRoleEnum", UserRoleEnumSchema);
-
-module.exports = UserRoleEnumModel;
+module.exports = roles;
