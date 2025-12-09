@@ -1,4 +1,5 @@
 const { model, Schema } = require("mongoose");
+const FoodCategoryModel = require("./foodCategorySchemas");
 
 const FoodSchema = new Schema({
   foodName: {
@@ -6,7 +7,7 @@ const FoodSchema = new Schema({
     required: true,
   },
   price: {
-    type: Number,
+    type: String,
     required: true,
   },
   image: {
@@ -22,6 +23,10 @@ const FoodSchema = new Schema({
   },
   updatedAt: {
     type: Date,
+  },
+  category: {
+    type: Schema.Types.ObjectId,
+    ref: `FoodCategory`,
   },
 });
 

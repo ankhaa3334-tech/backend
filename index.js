@@ -6,7 +6,6 @@
 const express = require("express");
 const cors = require("cors");
 const connectToDB = require("./db");
-const UserModel = require("./schemas/userSchemas");
 
 const AuthenticationRouter = require("./routes/authentication");
 const userRouter = require("./routes/userRoutes");

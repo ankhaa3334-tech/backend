@@ -9,7 +9,7 @@ const foodCategoryRouter = express.Router();
 // foodCategoryRouter.get("/", getFoodCategory);
 
 // foodCategoryRouter.patch("/", updateFoodCategory);
-// foodCategoryRouter.delete("/", deleteFoodCategory);
+foodCategoryRouter.delete("/", deleteFoodCategory);
 foodCategoryRouter.post("/", createFoodCategory);
 
 module.exports = foodCategoryRouter;
