@@ -1,17 +1,14 @@
 const { model, Schema } = require("mongoose");
 
-const FoodCategorySchema = new Schema({
-  categoryName: {
-    type: String,
-    required: [true],
+const FoodCategorySchema = new Schema(
+  {
+    categoryName: {
+      type: String,
+      required: [true],
+    },
   },
-  createdAt: {
-    type: Date,
-  },
-  updatedAt: {
-    type: Date,
-  },
-});
+  { timestamps: true }
+);
 
 const FoodCategoryModel = model("FoodCategory", FoodCategorySchema);
 

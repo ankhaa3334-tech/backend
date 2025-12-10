@@ -2,29 +2,24 @@ const { model, Schema } = require("mongoose");
 const FoodOrderStatusEnum = require("../enum/foodOrderStatusEnum");
 
 const foodOrderSchema = () =>
-  new Schema({
-    user: {
-      type: ObjectId,
-    },
-    totalPrice: {
-      type: Number,
-    },
-    // foodOrderItem: {
-    //     type: FoodOrderItem[],
-    // }
+  new Schema(
+    {
+      user: {
+        type: ObjectId,
+      },
+      totalPrice: {
+        type: Number,
+      },
+      // foodOrderItem: {
+      //     type: FoodOrderItem[],
+      // }
 
-    status: {
-      type: FoodOrderStatusEnum,
+      status: {
+        type: FoodOrderStatusEnum,
+      },
     },
-
-    createdAt: {
-      type: Date,
-    },
-
-    updatedAt: {
-      type: Date,
-    },
-  });
+    { timestamps: true }
+  );
 
 const foodOrderModel = model("FoodOrderModel", foodOrderSchema);
 

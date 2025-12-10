@@ -4,43 +4,40 @@
 const { model, Schema } = require("mongoose");
 const roles = require("../enum/userRoleEnum");
 
-const UserSchema = new Schema({
-  firstName: {
-    type: String,
-    minLength: [2, "First name length must be at least 2 characters"],
-    maxLength: [20, "First Name length must be 2 to 20 characters"],
-  },
-  email: {
-    type: String,
-    required: [true],
-  },
-  password: {
-    type: String,
-    required: [true],
-    minLength: [8, "Password length must be at least 8"],
-  },
+const UserSchema = new Schema(
+  {
+    firstName: {
+      type: String,
+      minLength: [2, "First name length must be at least 2 characters"],
+      maxLength: [20, "First Name length must be 2 to 20 characters"],
+    },
+    email: {
+      type: String,
+      required: [true],
+    },
+    password: {
+      type: String,
+      required: [true],
+      minLength: [8, "Password length must be at least 8"],
+    },
 
-  address: {
-    type: String,
+    address: {
+      type: String,
+    },
+    phoneNumber: {
+      type: String,
+    },
+    role: {
+      type: String,
+      enum: Object.values(roles),
+      default: roles.USER,
+    },
+    isVerified: {
+      type: Boolean,
+    },
   },
-  phoneNumber: {
-    type: String,
-  },
-  role: {
-    type: String,
-    enum: Object.values(roles),
-    default: roles.USER,
-  },
-  isVerified: {
-    type: Boolean,
-  },
-  createdAt: {
-    type: Date,
-  },
-  updatedAt: {
-    type: Date,
-  },
-});
+  { timestamps: true }
+);
 
 const UserModel = model("User", UserSchema);
 
