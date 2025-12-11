@@ -31,6 +31,7 @@ const isFoodExist = require("../middleware/isFoodExist");
 const createFood = require("../controllers/food/createFood");
 const deleteFood = require("../controllers/food/deleteFood");
 const updateFood = require("../controllers/food/updateFood");
+const getFood = require("../controllers/food/getFood");
 
 AuthenticationRouter.post("/food", isFoodExist, createFood);
 
