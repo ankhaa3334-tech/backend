@@ -1,19 +1,22 @@
 const { model, Schema } = require("mongoose");
 
-const foodOrderItemSchema = () =>
-  new Schema(
-    {
-      food: {
-        type: ObjectId,
-      },
-
-      quantity: {
-        type: Number,
-      },
+const FoodOrderItemSchema = new Schema(
+  {
+    food: {
+      type: Schema.Types.ObjectId,
+      ref: "Food",
+      required: [true, "Food is required"],
     },
-    { timestamps: true }
-  );
+    quantity: {
+      type: Number,
+      required: [true, "Quantity is required"],
+      min: [1, "Quantity must be at least 1"],
+      default: 1,
+    },
+  },
+  { timestamps: true }
+);
 
-const FoodOrderItemModel = model("FoodOrderItem", foodOrderItemSchema);
+const FoodOrderItemModel = model("FoodOrderItem", FoodOrderItemSchema);
 
 module.exports = FoodOrderItemModel;

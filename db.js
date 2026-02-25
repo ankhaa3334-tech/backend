@@ -2,15 +2,18 @@ const mongoose = require("mongoose");
 
 const connectToDB = async () => {
   try {
-    // await mongoose.connect(
-    //   "mongodb+srv://FlowArt:Pa03d026$@food-delivery.dycgfvo.mongodb.net/"
-    // );
-    await mongoose.connect(
-      "mongodb+srv://FlowArt:Pa03d026%24@food-delivery.dycgfvo.mongodb.net/FoodDeliveryDB"
-    );
-    console.log("success");
+    const uri = process.env.MONGODB_URI;
+
+    if (!uri) {
+      throw new Error("Missing MONGODB_URI in backend .env");
+    }
+
+    await mongoose.connect(uri, { dbName: "FoodDeliveryDB" });
+    const activeDbName = mongoose.connection?.db?.databaseName || "unknown";
+    console.log(`MongoDB connected (db: ${activeDbName})`);
   } catch (err) {
-    console.log("fail", err);
+    console.log("MongoDB connection failed", err);
+    throw err;
   }
 };
 

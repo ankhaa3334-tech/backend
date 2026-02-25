@@ -1,21 +1,7 @@
-const { model, Schema } = require("mongoose");
+const FOOD_ORDER_STATUS = {
+  PENDING: "pending",
+  CANCELLED: "cancelled",
+  DELIVERED: "delivered",
+};
 
-const foodOrderStatusEnumSchema = () =>
-  new Schema({
-    PENDING: {
-      type: PENDING,
-    },
-    CANCELLED: {
-      type: CANCELLED,
-    },
-    DELIVERED: {
-      type: DELIVERED,
-    },
-  });
-
-const foodOrderStatusEnumModel = model(
-  "FoodOrderStatusEnum",
-  foodOrderStatusEnumSchema
-);
-
-module.exports = foodOrderStatusEnumModel;
+module.exports = FOOD_ORDER_STATUS;

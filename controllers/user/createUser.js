@@ -1,30 +1,50 @@
-const UserModel = require("../../schemas/userSchemas");
-
+const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
+const UserModel = require("../../schemas/userSchemas");
 
 const SALT_ROUND = 10;
 
+const signToken = (user) =>
+  jwt.sign(
+    {
+      userId: user._id,
+      email: user.email,
+      role: user.role,
+    },
+    process.env.JWT_SECRET || "dev_jwt_secret_change_me",
+    { expiresIn: "7d" }
+  );
+
 const createUser = async (req, res) => {
-  const { email, password } = req.body;
-
-  const hashedPassword = await bcrypt.hash(password, SALT_ROUND);
-  console.log(hashedPassword, "hashedpassword");
-
-  console.log(`create user controller working`);
-  //const {_____} = req.body
-  // Allows you to send data to your database by using POST. By sending your data as JSON. You have to write your data in by using raw > Json btw.
+  const { email, password, firstName, address, phoneNumber } = req.body;
 
   try {
-    const data = await UserModel.create({
-      email: email,
+    const hashedPassword = await bcrypt.hash(password, SALT_ROUND);
+
+    const user = await UserModel.create({
+      email,
       password: hashedPassword,
-      å,
+      firstName,
+      address,
+      phoneNumber,
     });
 
-    console.log(data);
-    res.status(201).json(`User created succesfully: ${data}`);
+    const token = signToken(user);
+
+    return res.status(201).json({
+      message: "User created successfully",
+      token,
+      user: {
+        id: user._id,
+        email: user.email,
+        role: user.role,
+      },
+    });
   } catch (err) {
-    res.status(500).json(`Something went wrong, please try again: ${err}`);
+    return res.status(500).json({
+      message: "Something went wrong while creating user",
+      error: err.message,
+    });
   }
 };
 

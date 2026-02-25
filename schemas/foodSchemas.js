@@ -1,26 +1,30 @@
 const { model, Schema } = require("mongoose");
-const FoodCategoryModel = require("./foodCategorySchemas");
 
 const FoodSchema = new Schema(
   {
     foodName: {
       type: String,
-      required: true,
+      required: [true, "Food name is required"],
+      trim: true,
     },
     price: {
-      type: String,
-      required: true,
+      type: Number,
+      required: [true, "Price is required"],
+      min: [0, "Price must be non-negative"],
     },
     image: {
       type: String,
+      default: "",
     },
     ingredients: {
       type: String,
-      required: true,
+      required: [true, "Ingredients are required"],
+      trim: true,
     },
     category: {
       type: Schema.Types.ObjectId,
-      ref: `FoodCategory`,
+      ref: "FoodCategory",
+      required: [true, "Category is required"],
     },
   },
   { timestamps: true }

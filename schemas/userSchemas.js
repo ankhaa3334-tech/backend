@@ -1,6 +1,3 @@
-//1. Import model and Schema from mongoose
-// Schema allows you to define what kind of data types (string, object, number, array etc etc) for your database
-
 const { model, Schema } = require("mongoose");
 const roles = require("../enum/userRoleEnum");
 
@@ -8,24 +5,29 @@ const UserSchema = new Schema(
   {
     firstName: {
       type: String,
-      minLength: [2, "First name length must be at least 2 characters"],
-      maxLength: [20, "First Name length must be 2 to 20 characters"],
+      minlength: [2, "First name length must be at least 2 characters"],
+      maxlength: [20, "First name length must be 2 to 20 characters"],
+      trim: true,
     },
     email: {
       type: String,
-      required: [true],
+      required: [true, "Email is required"],
+      unique: true,
+      lowercase: true,
+      trim: true,
     },
     password: {
       type: String,
-      required: [true],
-      minLength: [8, "Password length must be at least 8"],
+      required: [true, "Password is required"],
+      minlength: [8, "Password length must be at least 8"],
     },
-
     address: {
       type: String,
+      trim: true,
     },
     phoneNumber: {
       type: String,
+      trim: true,
     },
     role: {
       type: String,
@@ -34,7 +36,17 @@ const UserSchema = new Schema(
     },
     isVerified: {
       type: Boolean,
+      default: false,
     },
+    ttl: {
+      type: Date,
+    },
+    orderedFoods: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Food",
+      },
+    ],
   },
   { timestamps: true }
 );

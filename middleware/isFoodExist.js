@@ -7,20 +7,19 @@ const isFoodExist = async (req, res, next) => {
     if (!foodName) {
       return res.status(400).json({
         success: false,
-        message: "Food Name is required",
+        message: "Food name is required",
       });
     }
 
-    const food = await FoodModel.findOne({
-      foodName: foodName,
-    });
+    const food = await FoodModel.findOne({ foodName });
 
-    if (foodName) {
+    if (food) {
       return res.status(409).json({
         success: false,
-        message: "Food Already exists",
+        message: "Food already exists",
       });
     }
+
     next();
   } catch (err) {
     res.status(500).json({
