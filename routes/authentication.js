@@ -9,6 +9,7 @@ const isEmailExist = require("../middleware/emailExist");
 const createFoodCategory = require("../controllers/foodCategory/createFoodCategory");
 const isFoodCategoryExist = require("../middleware/isFoodCategoryExist");
 const deleteFoodCategory = require("../controllers/foodCategory/deleteFoodCategory");
+const updateFoodCategory = require("../controllers/foodCategory/updateFoodCategory");
 const getFoodCategory = require("../controllers/foodCategory/getFoodCategory");
 
 const isFoodExist = require("../middleware/isFoodExist");
@@ -35,6 +36,7 @@ AuthenticationRouter.get("/food", getFood);
 
 AuthenticationRouter.post("/foodCategory", verifyToken, requireAdmin, isFoodCategoryExist, createFoodCategory);
 AuthenticationRouter.delete("/foodCategory", verifyToken, requireAdmin, deleteFoodCategory);
+AuthenticationRouter.patch("/foodCategory", verifyToken, requireAdmin, updateFoodCategory);
 
 AuthenticationRouter.post("/food", verifyToken, requireAdmin, isFoodExist, createFood);
 AuthenticationRouter.delete("/food", verifyToken, requireAdmin, deleteFood);
