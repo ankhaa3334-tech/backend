@@ -1,8 +1,8 @@
-const FoodModel = require("../../schemas/foodSchemas");
-const FoodOrderItemModel = require("../../schemas/foodOrderItemSchemas");
-const FoodOrderModel = require("../../schemas/foodOrderSchemas");
-const UserModel = require("../../schemas/userSchemas");
-const FOOD_ORDER_STATUS = require("../../enum/foodOrderStatusEnum");
+const FoodModel = require("../../../schemas/foodSchemas");
+const FoodOrderItemModel = require("../../../schemas/foodOrderItemSchemas");
+const FoodOrderModel = require("../../../schemas/foodOrderSchemas");
+const UserModel = require("../../../schemas/userSchemas");
+const FOOD_ORDER_STATUS = require("../../../enum/foodOrderStatusEnum");
 const ensureLegacyOrderNumbers = require("./ensureLegacyOrderNumbers");
 
 const getNextOrderNumber = async () => {
@@ -43,7 +43,9 @@ const createOrder = async (req, res) => {
       return res.status(400).json({ message: "Order items are invalid" });
     }
 
-    const uniqueFoodIds = [...new Set(normalizedItems.map((item) => String(item.foodId)))];
+    const uniqueFoodIds = [
+      ...new Set(normalizedItems.map((item) => String(item.foodId))),
+    ];
     const foods = await FoodModel.find({ _id: { $in: uniqueFoodIds } }).lean();
 
     if (foods.length !== uniqueFoodIds.length) {
@@ -88,7 +90,9 @@ const createOrder = async (req, res) => {
     }
 
     if (!order) {
-      return res.status(500).json({ message: "Failed to allocate order number" });
+      return res
+        .status(500)
+        .json({ message: "Failed to allocate order number" });
     }
 
     const orderedFoodIds = uniqueFoodIds;
@@ -99,13 +103,20 @@ const createOrder = async (req, res) => {
     );
 
     const populatedOrder = await FoodOrderModel.findById(order._id)
-      .populate({ path: "foodOrderItems", populate: { path: "food", select: "foodName price image" } })
+      .populate({
+        path: "foodOrderItems",
+        populate: { path: "food", select: "foodName price image" },
+      })
       .populate("user", "firstName email")
       .lean();
 
-    return res.status(201).json({ message: "Order created", order: populatedOrder });
+    return res
+      .status(201)
+      .json({ message: "Order created", order: populatedOrder });
   } catch (error) {
-    return res.status(500).json({ message: "Failed to create order", error: error.message });
+    return res
+      .status(500)
+      .json({ message: "Failed to create order", error: error.message });
   }
 };
 

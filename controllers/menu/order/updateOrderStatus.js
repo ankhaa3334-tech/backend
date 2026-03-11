@@ -1,5 +1,5 @@
-const FoodOrderModel = require("../../schemas/foodOrderSchemas");
-const FOOD_ORDER_STATUS = require("../../enum/foodOrderStatusEnum");
+const FoodOrderModel = require("../../../schemas/foodOrderSchemas");
+const FOOD_ORDER_STATUS = require("../../../enum/foodOrderStatusEnum");
 
 const updateOrderStatus = async (req, res) => {
   const { orderIds, status } = req.body || {};

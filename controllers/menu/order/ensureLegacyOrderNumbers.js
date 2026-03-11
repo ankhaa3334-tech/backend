@@ -1,4 +1,4 @@
-const FoodOrderModel = require("../../schemas/foodOrderSchemas");
+const FoodOrderModel = require("../../../schemas/foodOrderSchemas");
 
 const ensureLegacyOrderNumbers = async () => {
   const missingOrders = await FoodOrderModel.find({

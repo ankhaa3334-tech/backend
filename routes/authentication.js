@@ -22,10 +22,10 @@ const getMenu = require("../controllers/menu/getMenu");
 const uploadDishImage = require("../controllers/media/uploadDishImage");
 const verifyToken = require("../middleware/verifyToken");
 const requireAdmin = require("../middleware/requireAdmin");
-const createOrder = require("../controllers/order/createOrder");
-const getMyOrders = require("../controllers/order/getMyOrders");
-const getAllOrders = require("../controllers/order/getAllOrders");
-const updateOrderStatus = require("../controllers/order/updateOrderStatus");
+const createOrder = require("../controllers/menu/order/createOrder");
+const getMyOrders = require("../controllers/menu/order/getMyOrders");
+const getAllOrders = require("../controllers/menu/order/getAllOrders");
+const updateOrderStatus = require("../controllers/menu/order/updateOrderStatus");
 
 AuthenticationRouter.post("/login", isUserExist, loginUser);
 AuthenticationRouter.post("/signup", isEmailExist, createUser);
